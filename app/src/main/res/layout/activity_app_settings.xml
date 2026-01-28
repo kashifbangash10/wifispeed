@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:id="@+id/mainLayout"
+    android:layout_height="match_parent"
+    android:background="#141c25">
+
+    <RelativeLayout
+        android:id="@+id/titlebar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_50sdp">
+
+        <ImageView
+            android:id="@+id/back_btn"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            android:padding="@dimen/_15sdp"
+            android:src="@drawable/back" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/roboto_bold"
+                android:text="Settings"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_13sdp" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/adsstatus"
+        android:layout_below="@+id/titlebar"
+        android:layout_marginBottom="@dimen/_10sdp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/ad_margin_below"
+            android:fadingEdge="none">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_20sdp"
+                android:layout_marginRight="@dimen/_20sdp">
+
+                <RelativeLayout
+                    android:id="@+id/settings_rel_indicator_on_off"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_75sdp"
+                    android:background="@drawable/strength_item_box"
+                    android:visibility="visible">
+
+                    <RelativeLayout
+                        android:id="@+id/settings_rel_icon_service_on_off"
+                        android:layout_width="@dimen/_30sdp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_alignParentLeft="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginLeft="@dimen/_10sdp">
+
+                        <ImageView
+                            android:layout_width="@dimen/_25sdp"
+                            android:layout_height="@dimen/_25sdp"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/floating_window" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_toLeftOf="@+id/settings_switch_service_on_off"
+                        android:layout_toRightOf="@+id/settings_rel_icon_service_on_off"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/settings_lbl_service_on_off"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="@dimen/_10sdp"
+                            android:fontFamily="@font/roboto_bold"
+                            android:text="Enable Notification Indicator"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_12sdp" />
+
+                        <TextView
+                            android:id="@+id/settings_txt_service_on_off"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/settings_lbl_service_on_off"
+                            android:layout_marginLeft="@dimen/_10sdp"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:fontFamily="@font/roboto_medium"
+                            android:text="@string/lbl_enable_indicator_summary"
+                            android:textColor="@color/green"
+                            android:textSize="@dimen/_8sdp" />
+                    </RelativeLayout>
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/settings_switch_service_on_off"
+                        android:layout_width="@dimen/_35sdp"
+                        android:layout_height="@dimen/_18sdp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginRight="@dimen/_10sdp"
+                        android:background="@drawable/black_circle"
+                        android:checked="false"
+                        android:enabled="true"
+                        style="@style/CustomSwitchStyle"
+                         />
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/settings_rel_notification_settings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/settings_rel_indicator_on_off"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:gravity="top|center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingBottom="@dimen/_15sdp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/settings_lbl_notification_settings_header"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:fontFamily="@font/roboto_bold"
+                        android:text="@string/lbl_notification_settings_title"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_75sdp"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <RelativeLayout
+                            android:id="@+id/settings_rel_signal_strength"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginRight="@dimen/_7sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/strength_item_box">
+
+                            <RelativeLayout
+                                android:id="@+id/settings_rel_icon_signal_strength"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:layout_alignParentLeft="true"
+                                android:layout_marginLeft="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_7sdp"
+                                android:layout_marginRight="@dimen/_10sdp">
+
+                                <ImageView
+                                    android:layout_width="@dimen/_25sdp"
+                                    android:layout_height="@dimen/_25sdp"
+                                    android:layout_centerInParent="true"
+                                    android:src="@drawable/signal_strength" />
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_below="@+id/settings_rel_icon_signal_strength"
+                                android:layout_marginLeft="@dimen/_12sdp"
+                                android:layout_marginBottom="@dimen/_10sdp"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/settings_lbl_signal_strength"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/roboto_bold"
+                                    android:text="Show Signal"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/_12sdp" />
+
+                                <TextView
+                                    android:id="@+id/settings_txt_signal_strength"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/settings_lbl_signal_strength"
+                                    android:fontFamily="@font/roboto_medium"
+                                    android:text="Strength"
+                                    android:textColor="#aaffffff"
+                                    android:textSize="@dimen/_10sdp" />
+                            </RelativeLayout>
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/settings_switch_signal_strength"
+                                android:layout_width="@dimen/_35sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_alignParentRight="true"
+                                android:layout_margin="@dimen/_10sdp"
+                                android:background="@drawable/black_circle"
+                                android:checked="false"
+                                android:enabled="true"
+                                style="@style/CustomSwitchStyle" />
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:id="@+id/settings_rel_lock_screen_notify"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="@dimen/_7sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/strength_item_box">
+
+                            <RelativeLayout
+                                android:id="@+id/settings_rel_icon_lock_screen_notify"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:layout_alignParentLeft="true"
+                                android:layout_marginLeft="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_7sdp"
+                                android:layout_marginRight="@dimen/_10sdp">
+
+                                <ImageView
+                                    android:layout_width="@dimen/_25sdp"
+                                    android:layout_height="@dimen/_25sdp"
+                                    android:layout_centerInParent="true"
+                                    android:src="@drawable/ic_settings_lock_screen" />
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_below="@+id/settings_rel_icon_lock_screen_notify"
+                                android:layout_marginLeft="@dimen/_12sdp"
+                                android:layout_marginBottom="@dimen/_10sdp"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/settings_lbl_lock_screen_notify"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/roboto_bold"
+                                    android:text="Lock Screen"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/_12sdp" />
+
+                                <TextView
+                                    android:id="@+id/settings_txt_lock_screen_notify"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/settings_lbl_lock_screen_notify"
+                                    android:fontFamily="@font/roboto_medium"
+                                    android:text="Notification"
+                                    android:textColor="#aaffffff"
+                                    android:textSize="@dimen/_10sdp" />
+                            </RelativeLayout>
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/settings_switch_lock_screen_notify_on_off"
+                                android:layout_width="@dimen/_35sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_alignParentRight="true"
+                                android:layout_margin="@dimen/_10sdp"
+                                android:background="@drawable/black_circle"
+                                android:checked="false"
+                        android:enabled="true"
+                                style="@style/CustomSwitchStyle" />
+                        </RelativeLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_75sdp"
+                        android:layout_marginTop="@dimen/_15sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <RelativeLayout
+                            android:id="@+id/settings_rel_data_usage"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginRight="@dimen/_7sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/strength_item_box">
+
+                            <RelativeLayout
+                                android:id="@+id/settings_rel_icon_data_usage"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:layout_alignParentLeft="true"
+                                android:layout_marginLeft="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_7sdp"
+                                android:layout_marginRight="@dimen/_10sdp">
+
+                                <ImageView
+                                    android:layout_width="@dimen/_25sdp"
+                                    android:layout_height="@dimen/_25sdp"
+                                    android:layout_centerInParent="true"
+                                    android:src="@drawable/ic_settings_mobile_data" />
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_below="@+id/settings_rel_icon_data_usage"
+                                android:layout_marginLeft="@dimen/_12sdp"
+                                android:layout_marginBottom="@dimen/_10sdp"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/settings_lbl_data_usage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/roboto_bold"
+                                    android:text="Daily Mobile Data"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/_12sdp" />
+
+                                <TextView
+                                    android:id="@+id/settings_txt_data_usage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/settings_lbl_data_usage"
+                                    android:fontFamily="@font/roboto_medium"
+                                    android:text="Usage"
+                                    android:textColor="#aaffffff"
+                                    android:textSize="@dimen/_10sdp" />
+                            </RelativeLayout>
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/settings_switch_data_usage"
+                                android:layout_width="@dimen/_35sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_alignParentRight="true"
+                                android:layout_margin="@dimen/_10sdp"
+                                android:background="@drawable/black_circle"
+                                android:checked="false"
+                        android:enabled="true"
+                                style="@style/CustomSwitchStyle" />
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:id="@+id/settings_rel_wifi_usage"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="@dimen/_7sdp"
+                            android:layout_weight="1"
+                            android:background="@drawable/strength_item_box">
+
+                            <RelativeLayout
+                                android:id="@+id/settings_rel_icon_wifi_usage"
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:layout_alignParentLeft="true"
+                                android:layout_marginLeft="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_7sdp"
+                                android:layout_marginRight="@dimen/_10sdp">
+
+                                <ImageView
+                                    android:layout_width="@dimen/_25sdp"
+                                    android:layout_height="@dimen/_25sdp"
+                                    android:layout_centerInParent="true"
+                                    android:src="@drawable/ic_settings_wifi_data" />
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_below="@+id/settings_rel_icon_wifi_usage"
+                                android:layout_marginLeft="@dimen/_12sdp"
+                                android:layout_marginBottom="@dimen/_10sdp"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:id="@+id/settings_lbl_wifi_usage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/roboto_bold"
+                                    android:text="Daily Wifi Data"
+                                    android:textColor="@color/white"
+                                    android:textSize="@dimen/_12sdp" />
+
+                                <TextView
+                                    android:id="@+id/settings_txt_wifi_usage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/settings_lbl_wifi_usage"
+                                    android:fontFamily="@font/roboto_medium"
+                                    android:text="Usage"
+                                    android:textColor="#aaffffff"
+                                    android:textSize="@dimen/_10sdp" />
+                            </RelativeLayout>
+
+                            <androidx.appcompat.widget.SwitchCompat
+                                android:id="@+id/settings_switch_wifi_usage"
+                                android:layout_width="@dimen/_35sdp"
+                                android:layout_height="@dimen/_18sdp"
+                                android:layout_alignParentRight="true"
+                                android:layout_margin="@dimen/_10sdp"
+                                android:background="@drawable/black_circle"
+                                android:checked="false"
+                        android:enabled="true"
+                                style="@style/CustomSwitchStyle" />
+                        </RelativeLayout>
+                    </LinearLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/settings_rel_hide_when_disconnected"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_55sdp"
+                        android:layout_below="@+id/data_usage_row"
+
+
+                        android:layout_marginLeft="@dimen/_15sdp"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:layout_marginRight="@dimen/_15sdp"
+                        android:background="@drawable/blue_btn"
+                        android:visibility="gone">
+
+                        <RelativeLayout
+                            android:id="@+id/settings_rel_icon_hide_when_disconnected"
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:layout_alignParentLeft="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginLeft="@dimen/_10sdp"
+                            android:background="@drawable/black_circle">
+
+                            <ImageView
+                                android:layout_width="@dimen/_15sdp"
+                                android:layout_height="@dimen/_15sdp"
+                                android:layout_centerInParent="true"
+                                android:src="@drawable/ic_settings_hide_disconnected"
+                                app:tint="@color/white" />
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_toLeftOf="@+id/settings_switch_hide_when_disconnected"
+                            android:layout_toRightOf="@+id/settings_rel_icon_hide_when_disconnected"
+                            android:gravity="center_vertical">
+
+                            <TextView
+                                android:id="@+id/settings_lbl_hide_when_disconnected"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="@dimen/_10sdp"
+                                android:fontFamily="@font/roboto_bold"
+                                android:text="@string/lbl_hide_when_disconnected_title"
+                                android:textColor="@color/green_color"
+                                android:textSize="@dimen/_12sdp" />
+
+                            <TextView
+                                android:id="@+id/settings_txt_hide_when_disconnected"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/settings_lbl_hide_when_disconnected"
+                                android:layout_marginLeft="@dimen/_10sdp"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:fontFamily="@font/roboto_medium"
+                                android:text="@string/lbl_hide_when_disconnected_summary"
+                                android:textColor="#808094"
+                                android:textSize="@dimen/_8sdp" />
+                        </RelativeLayout>
+
+                        <androidx.appcompat.widget.SwitchCompat
+                            android:id="@+id/settings_switch_hide_when_disconnected"
+                            android:layout_width="@dimen/_35sdp"
+                            android:layout_height="@dimen/_18sdp"
+                            android:layout_alignParentRight="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginRight="@dimen/_10sdp"
+                            android:background="@drawable/black_circle"
+                            android:checked="false"
+                        android:enabled="true"
+                        app:trackTint="@color/exit_gray"
+                        app:thumbTint="@color/green_color" />
+                    </RelativeLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/settings_rel_notify_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/settings_rel_notification_settings"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingBottom="@dimen/_15sdp">
+
+                    <TextView
+                        android:id="@+id/settings_lbl_notify_layout_header"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:fontFamily="@font/roboto_bold"
+                        android:text="Floating Window Settings"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_13sdp" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <RelativeLayout
+                                    android:id="@+id/settings_rel_download_upload"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/_75sdp"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    android:background="@drawable/strength_item_box"
+                                    android:visibility="visible">
+
+                                    <RelativeLayout
+                                        android:id="@+id/settings_rel_icon_download_upload"
+                                        android:layout_width="@dimen/_30sdp"
+                                        android:layout_height="@dimen/_30sdp"
+                                        android:layout_alignParentLeft="true"
+                                        android:layout_centerVertical="true"
+                                        android:layout_marginLeft="@dimen/_10sdp">
+
+                                        <ImageView
+                                            android:layout_width="@dimen/_30sdp"
+                                            android:layout_height="@dimen/_30sdp"
+                                            android:layout_centerInParent="true"
+                                            android:src="@drawable/toptal_speed" />
+                                    </RelativeLayout>
+
+                                    <RelativeLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_toLeftOf="@+id/settings_switch_download_upload"
+                                        android:layout_toRightOf="@+id/settings_rel_icon_download_upload"
+                                        android:gravity="center_vertical">
+
+                                        <TextView
+                                            android:id="@+id/settings_lbl_download_upload"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginLeft="@dimen/_10sdp"
+                                            android:fontFamily="@font/roboto_bold"
+                                            android:text="Show Total Speed"
+                                            android:textColor="@color/white"
+                                            android:textSize="@dimen/_12sdp" />
+
+                                        <TextView
+                                            android:id="@+id/settings_txt_download_upload"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_below="@+id/settings_lbl_download_upload"
+                                            android:layout_marginLeft="@dimen/_10sdp"
+                                            android:layout_marginTop="@dimen/_2sdp"
+                                            android:fontFamily="@font/roboto_medium"
+                                            android:text="Active Total speeds in FloatingWindow"
+                                            android:textColor="#aaffffff"
+                                            android:textSize="@dimen/_8sdp" />
+                                    </RelativeLayout>
+
+                                    <androidx.appcompat.widget.SwitchCompat
+                                        android:id="@+id/settings_switch_download_upload"
+                                        android:layout_width="@dimen/_35sdp"
+                                        android:layout_height="@dimen/_18sdp"
+                                        android:layout_alignParentRight="true"
+                                        android:layout_centerVertical="true"
+                                        android:layout_marginRight="@dimen/_10sdp"
+                                        android:background="@drawable/black_circle"
+                                         android:checked="false"
+                        android:enabled="true"
+                                        style="@style/CustomSwitchStyle"/>
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:id="@+id/no_total"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="@dimen/_75sdp"
+                                    android:layout_marginTop="@dimen/_10sdp"
+                                    android:visibility="gone" />
+                            </RelativeLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_15sdp"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+
+                                <RelativeLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1">
+
+                                    <RelativeLayout
+                                        android:id="@+id/settings_rel_download"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_marginRight="@dimen/_7sdp"
+                                        android:background="@drawable/strength_item_box">
+
+                                        <RelativeLayout
+                                            android:id="@+id/settings_rel_icon_download"
+                                            android:layout_width="@dimen/_30sdp"
+                                            android:layout_height="@dimen/_30sdp"
+                                            android:layout_alignParentLeft="true"
+                                            android:layout_marginLeft="@dimen/_10sdp"
+                                            android:layout_marginTop="@dimen/_7sdp"
+                                            android:layout_marginRight="@dimen/_10sdp">
+
+                                            <ImageView
+                                                android:layout_width="@dimen/_25sdp"
+                                                android:layout_height="@dimen/_25sdp"
+                                                android:layout_centerInParent="true"
+                                                android:src="@drawable/ic_download" />
+                                        </RelativeLayout>
+
+                                        <RelativeLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_below="@+id/settings_rel_icon_download"
+                                            android:layout_marginLeft="@dimen/_12sdp"
+                                            android:layout_marginBottom="@dimen/_10sdp"
+                                            android:gravity="center_vertical">
+
+                                            <TextView
+                                                android:id="@+id/settings_lbl_download"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/roboto_bold"
+                                                android:text="Daily Mobile Data"
+                                                android:textColor="@color/white"
+                                                android:textSize="@dimen/_12sdp" />
+
+                                            <TextView
+                                                android:id="@+id/settings_txt_download"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_below="@+id/settings_lbl_download"
+                                                android:fontFamily="@font/roboto_medium"
+                                                android:text="Usage"
+                                                android:textColor="#aaffffff"
+                                                android:textSize="@dimen/_10sdp" />
+                                        </RelativeLayout>
+
+                                        <androidx.appcompat.widget.SwitchCompat
+                                            android:id="@+id/settings_switch_download"
+                                            android:layout_width="@dimen/_35sdp"
+                                            android:layout_height="@dimen/_18sdp"
+                                            android:layout_alignParentRight="true"
+                                            android:layout_margin="@dimen/_10sdp"
+                                            android:background="@drawable/black_circle"
+                                            android:checked="false"
+                                            android:enabled="true"
+                                            style="@style/CustomSwitchStyle" />
+                                    </RelativeLayout>
+
+                                    <RelativeLayout
+                                        android:id="@+id/no_download"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="@dimen/_75sdp"
+                                        android:layout_marginRight="@dimen/_7sdp"
+                                        android:visibility="gone" />
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1">
+
+                                    <RelativeLayout
+                                        android:id="@+id/settings_rel_upload"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:layout_marginLeft="@dimen/_7sdp"
+                                        android:background="@drawable/strength_item_box">
+
+                                        <RelativeLayout
+                                            android:id="@+id/settings_rel_icon_upload"
+                                            android:layout_width="@dimen/_30sdp"
+                                            android:layout_height="@dimen/_30sdp"
+                                            android:layout_alignParentLeft="true"
+                                            android:layout_marginLeft="@dimen/_10sdp"
+                                            android:layout_marginTop="@dimen/_7sdp"
+                                            android:layout_marginRight="@dimen/_10sdp">
+
+                                            <ImageView
+                                                android:layout_width="@dimen/_25sdp"
+                                                android:layout_height="@dimen/_25sdp"
+                                                android:layout_centerInParent="true"
+                                                android:src="@drawable/ic_upload" />
+                                        </RelativeLayout>
+
+                                        <RelativeLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_below="@+id/settings_rel_icon_upload"
+                                            android:layout_marginLeft="@dimen/_12sdp"
+                                            android:layout_marginBottom="@dimen/_10sdp"
+                                            android:gravity="center_vertical">
+
+                                            <TextView
+                                                android:id="@+id/settings_lbl_upload"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/roboto_bold"
+                                                android:text="Daily Mobile Data"
+                                                android:textColor="@color/white"
+                                                android:textSize="@dimen/_12sdp" />
+
+                                            <TextView
+                                                android:id="@+id/settings_txt_upload"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_below="@+id/settings_lbl_upload"
+                                                android:fontFamily="@font/roboto_medium"
+                                                android:text="Usage"
+                                                android:textColor="#aaffffff"
+                                                android:textSize="@dimen/_10sdp" />
+                                        </RelativeLayout>
+
+                                        <androidx.appcompat.widget.SwitchCompat
+                                            android:id="@+id/settings_switch_upload"
+                                            android:layout_width="@dimen/_35sdp"
+                                            android:layout_height="@dimen/_18sdp"
+                                            android:layout_alignParentRight="true"
+                                            android:layout_margin="@dimen/_10sdp"
+                                            android:background="@drawable/black_circle"
+ android:checked="false"
+                        android:enabled="true"
+                                            style="@style/CustomSwitchStyle" />
+                                    </RelativeLayout>
+
+                                    <RelativeLayout
+                                        android:id="@+id/no_upload"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="@dimen/_75sdp"
+                                        android:layout_marginLeft="@dimen/_7sdp"
+                                        android:visibility="gone" />
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </RelativeLayout>
+        </ScrollView>
+    </RelativeLayout>
+
+    <FrameLayout
+        android:id="@+id/adsstatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="#dfdfdf"
+        android:minHeight="50dp">
+
+        <LinearLayout
+            android:id="@+id/adsmultyViews"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical" />
+
+    </FrameLayout>
+</RelativeLayout>

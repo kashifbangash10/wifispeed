@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="action_bar_size">16dp</dimen>
+    <dimen name="ad_banner_height">@dimen/_55sdp</dimen>
+    <dimen name="ad_margin_below">@dimen/_8sdp</dimen>
+    <dimen name="ad_native_banner_height">@dimen/_90sdp</dimen>
+    <dimen name="ad_native_height">@dimen/_220sdp</dimen>
+    <dimen name="ad_rectangle_height">@dimen/_220sdp</dimen>
+    <dimen name="ad_side_margin">@dimen/_5sdp</dimen>
+    <dimen name="app_name_text_size">@dimen/_8sdp</dimen>
+    <dimen name="setting_rel_height">@dimen/_45sdp</dimen>
+    <dimen name="setting_text_margin_left">@dimen/_15sdp</dimen>
+    <dimen name="setting_text_margin_top">@dimen/_4sdp</dimen>
+    <dimen name="setting_text_size_summary">@dimen/_11sdp</dimen>
+    <dimen name="setting_text_size_title">@dimen/_13sdp</dimen>
+    <dimen name="setting_view_height">0.5dp</dimen>
+</resources>

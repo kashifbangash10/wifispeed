@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ArcSeekBar">
+        <attr name="thumb" format="reference" />
+        <attr name="progress" format="integer" />
+        <attr name="maxProgress" format="integer" />
+        <attr name="progressColor" format="color" />
+        <attr name="progressWidth" format="dimension" />
+        <attr name="progressBackgroundColor" format="color" />
+        <attr name="progressBackgroundWidth" format="dimension" />
+        <attr name="roundEdges" format="boolean" />
+        <attr name="enabled" format="boolean" />
+    </declare-styleable>
+    <attr name="arcAllowableOffsets" format="dimension">
+    </attr>
+    <attr name="arcBlockAngle" format="integer">
+    </attr>
+    <attr name="arcDuration" format="integer">
+    </attr>
+    <attr name="arcEnabledDrag" format="boolean">
+    </attr>
+    <attr name="arcEnabledSingle" format="boolean">
+    </attr>
+    <attr name="arcLabelPaddingBottom" format="dimension">
+    </attr>
+    <attr name="arcLabelPaddingLeft" format="dimension">
+    </attr>
+    <attr name="arcLabelPaddingRight" format="dimension">
+    </attr>
+    <attr name="arcLabelPaddingTop" format="dimension">
+    </attr>
+    <attr name="arcLabelText" format="string">
+    </attr>
+    <attr name="arcLabelTextColor" format="color">
+    </attr>
+    <attr name="arcLabelTextSize" format="dimension">
+    </attr>
+    <attr name="arcMax" format="integer">
+    </attr>
+    <attr name="arcMode">
+        <enum name="startVertical" value="0" />
+        <enum name="startHorizontal" value="1" />
+        <enum name="flip" value="2" />
+    </attr>
+    <attr name="arcNormalColor" format="color">
+    </attr>
+    <attr name="arcProgress" format="integer">
+    </attr>
+    <attr name="arcProgressColor" format="color">
+    </attr>
+    <attr name="arcShowLabel" format="boolean">
+    </attr>
+    <attr name="arcShowThumb" format="boolean">
+    </attr>
+    <attr name="arcShowTick" format="boolean">
+    </attr>
+    <attr name="arcStartAngle" format="integer">
+    </attr>
+    <attr name="arcStrokeCap">
+        <enum name="BUTT" value="1" />
+        <enum name="SQUARE" value="2" />
+        <enum name="ROUND" value="3" />
+    </attr>
+    <attr name="arcStrokeWidth" format="dimension">
+    </attr>
+    <attr name="arcSweepAngle" format="integer">
+    </attr>
+    <attr name="arcThumbColor" format="color">
+    </attr>
+    <attr name="arcThumbRadius" format="dimension">
+    </attr>
+    <attr name="arcThumbRadiusEnlarges" format="dimension">
+    </attr>
+    <attr name="arcThumbStrokeWidth" format="dimension">
+    </attr>
+    <attr name="arcTickOffsetAngle" format="integer">
+    </attr>
+    <attr name="arcTickPadding" format="dimension">
+    </attr>
+    <attr name="arcTickSplitAngle" format="integer">
+    </attr>
+    <attr name="arcTickStrokeWidth" format="dimension">
+    </attr>
+</resources>
